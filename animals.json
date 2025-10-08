@@ -1,0 +1,11 @@
+[
+  { "name": "Water Hashira", "src": "img/G.jpeg" },
+  { "name": "Love Hashira", "src": "img/L.jpeg" },
+  { "name": "Wind Hashira", "src": "img/W.jpeg" },
+  { "name": "Stone Hashira", "src": "img/GY.jpeg" },
+  { "name": "Serpent Hashira", "src": "img/O.jpeg" },
+  { "name": "Insect Hashira", "src": "img/S.jpeg" },
+  { "name": "Mist Hashira", "src": "img/T.jpeg" },
+  { "name": "Sound Hashira", "src": "img/U.jpeg" },
+  { "name": "Flame Hashira", "src": "img/R.jpeg" }
+]

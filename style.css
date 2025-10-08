@@ -1,0 +1,182 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Kanit:wght@600&display=swap');
+
+body {
+  font-family: 'Kanit', sans-serif;
+  background: linear-gradient(135deg, #1c1c1c, #2e2e2e);
+  display: flex;
+  min-height: 100vh;   /* page can grow beyond screen */
+  height: auto;        /* let content define height */
+  justify-content: flex-start; /* keep items at top */
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* Game Board */
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(4, 150px);
+  grid-gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Card Structure */
+.card {
+  width: 150px;
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+  border-radius: 10px;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Front always logo */
+.card-front {
+  background-image: url("img/logo.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* Back side will be set dynamically in JS */
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Hover effect */
+.card:hover .card-inner {
+  transform: scale(1.05);
+   box-shadow: 0 8px 20px rgba(46, 125, 50, 0.5);
+}
+
+/* Matched Card */
+.card.matched {
+  pointer-events: none;
+  animation: pulse 0.4s ease;
+  border: 2px solid #c9a227; 
+}
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Overlay */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+}
+
+.overlay.show {
+  display: flex;
+  animation: fadeIn 0.3s forwards;
+}
+
+.overlay-content {
+  background: #2e7d32;
+  color: #eaf7e3;
+  padding: 20px 50px;
+  border-radius: 15px;
+ border: 2px solid #c9a227;
+  text-align: center;
+  font-size: 20px;
+  transform: scale(0.8);
+  animation: zoomIn 0.3s forwards;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 20px;
+  background-color: #eaf7e3;   /* pale green */
+  border: 2px solid #c9a227;   /* gold border */
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  color: #2e7d32;             /* dark green text */
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #c9a227;  /* gold on hover */
+  color: #fff; 
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* Title */
+#k {
+  display: flex;
+  padding: 20px 40px 20px 40px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  background-color: #2e7d32;   /* deep green */
+  color: #f7e7a9;             /* gold-ish text */
+  border: 3px solid #c9a227;  /* gold border */
+  animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
